@@ -1,0 +1,234 @@
+    <nav class="navbar">
+    <div class="navbar-brand" (click)="goBack()">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokeball" class="navbar-logo">
+        <span>Pokédex</span>
+    </div>
+    <ul class="navbar-menu">
+        <li><a (click)="goBack()">Home</a></li>
+        <li><a class="active">Pokémon</a></li>
+    </ul>
+    </nav>
+
+    <div class="detail-container" *ngIf="!loading && pokemon">
+
+    <div class="pokemon-header" [ngClass]="pokemon.types[0]">
+        <button class="back-button" (click)="goBack()">
+        Torna alla lista
+        </button>
+        <div class="header-content">
+        <div class="pokemon-info">
+            <span class="pokemon-id">{{ formatId(pokemon.id) }}</span>
+            <h1 class="pokemon-name">{{ capitalize(pokemon.name) }}</h1>
+            <p class="pokemon-genus">{{ pokemon.genus }}</p>
+            <div class="pokemon-types">
+            <span *ngFor="let type of pokemon.types" class="type-badge" [ngClass]="type">
+                {{ capitalize(type) }}
+            </span>
+            </div>
+        </div>
+        <div class="pokemon-artwork">
+            <img [src]="pokemon.officialArtwork" [alt]="pokemon.name" class="main-artwork">
+        </div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="left-column">
+
+        <section class="info-section">
+            <h2> Pokédex Data</h2>
+            <table class="data-table">
+            <tr>
+                <th>National №</th>
+                <td>{{ formatId(pokemon.id) }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>
+                <span *ngFor="let type of pokemon.types" class="type-badge small" [ngClass]="type">
+                    {{ capitalize(type) }}
+                </span>
+                </td>
+            </tr>
+            <tr>
+                <th>Species</th>
+                <td>{{ pokemon.genus }}</td>
+            </tr>
+            <tr>
+                <th>Height</th>
+                <td>{{ pokemon.height }} m</td>
+            </tr>
+            <tr>
+                <th>Weight</th>
+                <td>{{ pokemon.weight }} kg</td>
+            </tr>
+            <tr>
+                <th>Abilities</th>
+                <td>
+                <div *ngFor="let ability of pokemon.abilities; let i = index">
+                    {{ i + 1 }}. {{ capitalize(ability.name) }}
+                    <span *ngIf="ability.isHidden" class="hidden-ability">(hidden)</span>
+                </div>
+                </td>
+            </tr>
+            <tr>
+                <th>Base Exp.</th>
+                <td>{{ pokemon.baseExperience }}</td>
+            </tr>
+            </table>
+        </section>
+
+        <section class="info-section">
+            <h2> Description</h2>
+            <p class="description">{{ pokemon.description }}</p>
+        </section>
+
+        <section class="info-section">
+            <h2> Sprites</h2>
+            <div class="sprites-grid">
+            <div class="sprite-item">
+                <img [src]="pokemon.sprite" [alt]="pokemon.name + ' front'">
+                <span>Normal</span>
+            </div>
+            <div class="sprite-item" *ngIf="pokemon.spriteShiny">
+                <img [src]="pokemon.spriteShiny" [alt]="pokemon.name + ' shiny'">
+                <span>Shiny</span>
+            </div>
+            <div class="sprite-item" *ngIf="pokemon.spriteBack">
+                <img [src]="pokemon.spriteBack" [alt]="pokemon.name + ' back'">
+                <span>Back</span>
+            </div>
+            <div class="sprite-item" *ngIf="pokemon.spriteBackShiny">
+                <img [src]="pokemon.spriteBackShiny" [alt]="pokemon.name + ' back shiny'">
+                <span>Back Shiny</span>
+            </div>
+            </div>
+        </section>
+        </div>
+
+        <div class="right-column">
+        <section class="info-section">
+            <h2> Base Stats</h2>
+            <div class="stats-container">
+            <div class="stat-row">
+                <span class="stat-name">HP</span>
+                <span class="stat-value">{{ pokemon.stats.hp }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.hp)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.hp)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-name">Attack</span>
+                <span class="stat-value">{{ pokemon.stats.attack }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.attack)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.attack)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-name">Defense</span>
+                <span class="stat-value">{{ pokemon.stats.defense }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.defense)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.defense)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-name">Sp. Atk</span>
+                <span class="stat-value">{{ pokemon.stats.spAttack }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.spAttack)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.spAttack)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-name">Sp. Def</span>
+                <span class="stat-value">{{ pokemon.stats.spDefense }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.spDefense)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.spDefense)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-name">Speed</span>
+                <span class="stat-value">{{ pokemon.stats.speed }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.speed)"
+                    [style.backgroundColor]="getStatColor(pokemon.stats.speed)">
+                </div>
+                </div>
+            </div>
+            <div class="stat-row total">
+                <span class="stat-name">Total</span>
+                <span class="stat-value">{{ pokemon.stats.total }}</span>
+                <div class="stat-bar-container">
+                <div class="stat-bar total-bar" 
+                    [style.width.%]="getStatBarWidth(pokemon.stats.total / 6)">
+                </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="info-section" *ngIf="pokemon.evolutionChain.length > 1">
+            <h2> Evolution Chart</h2>
+            <div class="evolution-chain">
+            <div *ngFor="let stage of pokemon.evolutionChain; let i = index; let last = last" class="evolution-stage">
+                <div class="evolution-pokemon" 
+                    [class.current]="stage.name === pokemon.name"
+                    (click)="goToPokemon(stage.name)">
+                <img [src]="stage.sprite" [alt]="stage.name">
+                <span class="evo-name">{{ capitalize(stage.name) }}</span>
+                <span class="evo-id">{{ formatId(stage.id) }}</span>
+                </div>
+                <div class="evolution-arrow" *ngIf="!last && pokemon.evolutionChain[i + 1]">
+                <span class="arrow">→</span>
+                <span class="evo-method">{{ getEvolutionTriggerText(pokemon.evolutionChain[i + 1].trigger, pokemon.evolutionChain[i + 1].minLevel) }}</span>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2> Moves (Level Up)</h2>
+            <table class="moves-table">
+            <thead>
+                <tr>
+                <th>Lv.</th>
+                <th>Move</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let move of pokemon.moves">
+                <td class="move-level">{{ move.level || '—' }}</td>
+                <td>{{ capitalize(move.name) }}</td>
+                </tr>
+            </tbody>
+            </table>
+        </section>
+        </div>
+    </div>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+    <div class="pokeball-loader"></div>
+    <p>Caricamento Pokémon...</p>
+    </div>
+
+    <div class="error" *ngIf="error">
+    <p> Pokémon non trovato!</p>
+    <button (click)="goBack()">Torna alla lista</button>
+    </div>

@@ -1,0 +1,95 @@
+<nav class="navbar">
+    <div class="navbar-brand">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokeball" class="navbar-logo">
+        <span>Pokédex</span>
+    </div>
+    <ul class="navbar-menu">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Pokémon</a></li>
+        <li><a href="#">Tipi</a></li>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
+
+    <div class="pokemon-container">
+        <header class="header">
+        <h1>🔴 Pokédex</h1>
+        <p>Lista completa dei Pokémon della Prima Generazione</p>
+    </header>
+
+    <div class="filters">
+        <input
+        type="text"
+        placeholder="Cerca per nome o numero..."
+        (input)="onSearchChange($event)"
+        class="search-input"
+        />
+        <select (change)="onTypeChange($event)" class="type-select">
+        <option value="">Tutti i tipi</option>
+        <option *ngFor="let type of types" [value]="type">
+            {{ capitalize(type) }}
+        </option>
+        </select>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        <div class="pokeball-loader"></div>
+        <p>Caricamento Pokémon...</p>
+    </div>
+
+    <div *ngIf="!loading" class="pokemon-grid">
+        <div
+        *ngFor="let pokemon of filteredPokemons"
+        class="pokemon-card"
+        [ngClass]="pokemon.types[0]"
+        (click)="goToDetail(pokemon.name)"
+        >
+        <span class="pokemon-id">{{ formatId(pokemon.id) }}</span>
+        <img [src]="pokemon.sprite" [alt]="pokemon.name" class="pokemon-sprite" />
+        <h3 class="pokemon-name">{{ capitalize(pokemon.name) }}</h3>
+        <div class="pokemon-types">
+            <span
+            *ngFor="let type of pokemon.types"
+            class="type-badge"
+            [ngClass]="type"
+            >
+            {{ capitalize(type) }}
+            </span>
+        </div>
+        <div class="pokemon-stats">
+            <div class="stat">
+            <span class="stat-label">HP</span>
+            <span class="stat-value">{{ pokemon.stats.hp }}</span>
+            </div>
+            <div class="stat">
+            <span class="stat-label">ATK</span>
+            <span class="stat-value">{{ pokemon.stats.attack }}</span>
+            </div>
+            <div class="stat">
+            <span class="stat-label">DEF</span>
+            <span class="stat-value">{{ pokemon.stats.defense }}</span>
+            </div>
+            <div class="stat">
+            <span class="stat-label">SP.A</span>
+            <span class="stat-value">{{ pokemon.stats.spAttack }}</span>
+            </div>
+            <div class="stat">
+            <span class="stat-label">SP.D</span>
+            <span class="stat-value">{{ pokemon.stats.spDefense }}</span>
+            </div>
+            <div class="stat">
+            <span class="stat-label">SPD</span>
+            <span class="stat-value">{{ pokemon.stats.speed }}</span>
+            </div>
+            <div class="stat total">
+            <span class="stat-label">TOT</span>
+            <span class="stat-value">{{ pokemon.stats.total }}</span>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && filteredPokemons.length === 0" class="no-results">
+        <p>Nessun Pokémon trovato </p>
+    </div>
+    </div>
